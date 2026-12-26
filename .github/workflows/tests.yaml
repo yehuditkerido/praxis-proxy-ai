@@ -260,6 +260,12 @@ jobs:
         with:
           persist-credentials: false
 
+      # Temporary fork-only pause for reproducing #2664. The re-run has a
+      # higher run_attempt, so it expands the matrix without this delay.
+      - name: Pause before matrix expansion
+        if: github.run_attempt == '1'
+        run: sleep 120
+
       - name: Build clippy group matrix from the Makefile
         id: list
         run: |
